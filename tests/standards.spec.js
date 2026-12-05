@@ -55,7 +55,8 @@ for (const file of ALL) {
     await expect(footer).toContainText(data.VERSE);
     await expect(footer.locator(`a[href="${data.PHONE_LINK}"]`)).toHaveText(data.PHONE_TEXT);
     await expect(footer.locator(`a[href="mailto:${data.EMAIL}"]`)).toHaveText(data.EMAIL);
-    await expect(footer.locator('a[href*="bbb.org"] img')).toHaveCount(1);
+    // BBB does not allow businesses that are not accredited to use its seal.
+    await expect(page.locator('img[src*="bbb.org"], a[href*="bbb.org"]')).toHaveCount(0);
     const links = await footer.locator('ul a').evaluateAll((a) => a.map((el) => el.getAttribute('href')));
     expect(links.map(fromRoot)).toEqual(data.FOOTER_LINKS);
   });
