@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks the push if the site tests fail.
+echo "Running site tests before push..."
+npm test

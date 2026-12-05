@@ -1,0 +1,3 @@
+.githooks/* text eol=lf
+# Must stay byte-for-byte: its hash is checked by the pages.
+tests/vendor/* -text
