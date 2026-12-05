@@ -1,0 +1,97 @@
+// What the site is expected to contain. Update this file when you change the
+// site on purpose.
+
+const PAGES = [
+  'about-the-mortgage-buyer.html',
+  'best-price-policy.html',
+  'create-a-mortgage-note.html',
+  'index.html',
+  'mortgage-buyer-testimonials.html',
+  'mortgage-note-market-value.html',
+  'mortgage-note-offer-submission.html',
+  'mortgage-note-offer.html',
+  'mortgage-note-sale-steps.html',
+  'mortgage-sale-guarantee.html',
+  'note-sale-benefits.html',
+  'note-sale-options.html',
+  'owner-mortgage-financing.html',
+  'protect-mortgage-investment.html',
+  'receive-top-dollar.html',
+];
+
+const NAV_LINKS = [
+  'index.html',
+  'mortgage-note-offer.html',
+  'best-price-policy.html',
+  'note-sale-options.html',
+  'mortgage-note-sale-steps.html',
+  'mortgage-note-market-value.html',
+  'receive-top-dollar.html',
+  'note-sale-benefits.html',
+  'protect-mortgage-investment.html',
+  'owner-mortgage-financing.html',
+  'create-a-mortgage-note.html',
+  'about-the-mortgage-buyer.html',
+  'mortgage-buyer-testimonials.html',
+];
+
+// Pages that carry the Google Ads tag.
+const ADS_ID = 'AW-1072501439';
+const ADS_PAGES = [
+  'create-a-mortgage-note.html',
+  'index.html',
+  'mortgage-note-offer.html',
+  'owner-mortgage-financing.html',
+];
+
+const PHONE_LINK = 'tel:+18449999878';
+const PHONE_TEXT = '844-999-9878';
+const EMAIL = 'hcooper@fairpoint.net';
+
+const ORIGIN = 'https://themortgagebuyer.com/';
+
+// Pages deliberately left out of the sitemap.
+const NOINDEX_PAGES = ['mortgage-note-offer-submission.html'];
+const CANONICAL_ELSEWHERE = { 'mortgage-sale-guarantee.html': 'best-price-policy.html' };
+
+const FORM_ACTION = 'https://formspree.io/f/manpvgzp';
+
+// [element id, submitted field name, required]
+const FORM_FIELDS = [
+  ['name', 'Name', true],
+  ['address', 'Address', true],
+  ['telephone', 'Telephone', true],
+  ['email', 'Email', true],
+  ['type', 'Type of Home', false],
+  ['description', 'Description of Property', true],
+  ['prop_add', 'Property Street Address', false],
+  ['prop_cou', 'Property County', false],
+  ['prop_occ', 'Property Occupancy', false],
+  ['sale_date', 'Sale Date', false],
+  ['sale_price', 'Sale Price', false],
+  ['cashdown', 'Cash Down Payment', false],
+  ['original_amt', 'Original Loan Amount', false],
+  ['security_type', 'Security Instrument type', false],
+  ['date_note', 'Date of Note', false],
+  ['interest', 'Interest Rate', false],
+  ['note_term', 'Note Term', false],
+  ['payment', 'Note Payment', false],
+  ['date_first', 'First Payment Date', false],
+  ['date_last', 'Last Payment Received', false],
+  ['balance', 'Current Note Balance', false],
+  ['borrower', 'Borrower', false],
+  ['current', 'Is Note Current', false],
+  ['late', 'Number of Late Payments', false],
+  ['balloon', 'Is there a Balloon Payment Due?', false],
+  ['ball_due', 'Balloon Payment Due date', false],
+  ['ball_amt', 'ball_amt', false],
+  ['credit_score', 'Credit Card Score', false],
+  ['insurance', 'Title Insurance', false],
+  ['comments', 'Additional Comments', false],
+  ['send', 'send', false],
+];
+
+module.exports = {
+  PAGES, NAV_LINKS, ADS_ID, ADS_PAGES, PHONE_LINK, PHONE_TEXT, EMAIL, ORIGIN, NOINDEX_PAGES,
+  CANONICAL_ELSEWHERE, FORM_ACTION, FORM_FIELDS,
+};

@@ -1,0 +1,17 @@
+{
+  "name": "themortgagebuyer",
+  "private": true,
+  "scripts": {
+    "test": "playwright test && npm run check:links",
+    "test:report": "playwright show-report",
+    "prepare": "git config core.hooksPath .githooks",
+    "build": "node scripts/build.js",
+    "check:links": "linkinator \"**/*.html\" --server-root _site --recurse --check-css --skip \"^(?!http://localhost)\"",
+    "start": "node scripts/preview.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "bootstrap": "3.3.4",
+    "linkinator": "^7.6.1"
+  }
+}
