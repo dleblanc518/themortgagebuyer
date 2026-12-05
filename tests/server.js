@@ -7,6 +7,7 @@ const { existsExactCase, SITE } = require('./files');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.jpg': 'image/jpeg',
@@ -27,7 +28,8 @@ http
     }
     if (urlPath.endsWith('/') && relative !== 'index.html') relative += 'index.html';
     if (!existsExactCase(relative)) {
-      res.writeHead(404).end('Not found');
+      res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+      fs.createReadStream(path.join(SITE, '404.html')).pipe(res);
       return;
     }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(relative)] || 'application/octet-stream' });

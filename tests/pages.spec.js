@@ -6,7 +6,7 @@ const data = require('./site-data');
 
 test('the set of live pages is unchanged', () => {
   const found = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
-  expect(found).toEqual([...data.PAGES].sort());
+  expect(found).toEqual([...data.PAGES, '404.html'].sort());
 });
 
 test('icon fonts load', async ({ page }) => {
@@ -140,6 +140,24 @@ for (const file of data.PAGES) {
 
     test('has no copied one-off tracking requests', async ({ page }) => {
       await expect(page.locator('script[src*="doubleclick.net"]')).toHaveCount(0);
+    });
+
+    test('shows the business address once, and no old location', async ({ page }) => {
+      const text = await page.locator('body').innerText();
+      expect(text.split(data.ADDRESS)).toHaveLength(2);
+      await expect(page.locator('footer .business-address')).toHaveText(data.ADDRESS);
+      expect(text).not.toMatch(data.OLD_LOCATIONS);
+    });
+
+    test('shows the current copyright year', async ({ page }) => {
+      const year = new Date().getFullYear();
+      // As published, before any script runs.
+      const html = await (await page.request.get(`/${file}`)).text();
+      expect(html).toContain(`<span class="copyright-year">${year}</span>`);
+      // And in the browser after a new year, without a rebuild.
+      await page.clock.setFixedTime(new Date(`${year + 3}-06-15T12:00:00`));
+      await page.reload();
+      await expect(page.locator('footer .copyright-year')).toHaveText(String(year + 3));
     });
 
     test('fits the screen without sideways scrolling', async ({ page }) => {
