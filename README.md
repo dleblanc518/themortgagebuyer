@@ -22,6 +22,16 @@ request. A push to `main` is published only if the tests pass. This needs the
 repository setting **Settings > Pages > Build and deployment > Source** set to
 **GitHub Actions**.
 
+## Live site
+
+The **Check live site** workflow runs daily and can be started from the Actions
+tab. To run it from this computer: `npm run check:live`.
+
+The site is rebuilt every January 1 to update the copyright year. GitHub turns
+scheduled workflows off after 60 days without repository activity; re-enable
+them on the Actions tab if that happens. The year also updates in the visitor's
+browser, so the footer does not depend on the rebuild.
+
 ## Changing the site
 
 - Every page needs `<link rel="canonical" href="https://themortgagebuyer.com/page.html">`,

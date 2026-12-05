@@ -9,7 +9,7 @@ const OUT = path.join(ROOT, '_site');
 const ORIGIN = 'https://themortgagebuyer.com/';
 
 // Only these are published, along with every .html file in the root folder.
-const FOLDERS = ['css', 'fonts', 'img'];
+const FOLDERS = ['css', 'fonts', 'img', 'js'];
 const FILES = ['CNAME', 'robots.txt'];
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -17,6 +17,13 @@ fs.mkdirSync(OUT);
 
 const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 for (const file of [...pages, ...FILES]) fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
+// Stamp the current year into the published pages.
+const year = String(new Date().getFullYear());
+for (const page of pages) {
+  const file = path.join(OUT, page);
+  const html = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, html.replace(/(<span class="copyright-year">)\d{4}(<\/span>)/g, `$1${year}$2`));
+}
 for (const folder of FOLDERS) {
   fs.cpSync(path.join(ROOT, folder), path.join(OUT, folder), {
     recursive: true,
@@ -30,7 +37,7 @@ for (const folder of FOLDERS) {
 const redirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'redirects.json'), 'utf8'));
 for (const [from, to] of Object.entries(redirects)) {
   if (to && !pages.includes(to)) throw new Error(`Redirect ${from} points to a missing page: ${to}`);
-  const file = path.join(OUT, from.endsWith('.html') ? from : `${from}/index.html`);
+  const file = path.join(OUT, /\.html?$/.test(from) ? from : `${from}/index.html`);
   if (fs.existsSync(file)) throw new Error(`Redirect ${from} would overwrite a real page`);
   const url = ORIGIN + to;
   fs.mkdirSync(path.dirname(file), { recursive: true });

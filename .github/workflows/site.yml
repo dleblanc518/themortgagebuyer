@@ -3,6 +3,8 @@ name: Test and publish site
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '15 6 1 1 *' # rebuild each January 1 for the new copyright year
   workflow_dispatch:
 
 permissions:

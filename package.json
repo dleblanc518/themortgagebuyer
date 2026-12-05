@@ -7,7 +7,8 @@
     "prepare": "git config core.hooksPath .githooks",
     "build": "node scripts/build.js",
     "check:links": "linkinator \"**/*.html\" --server-root _site --recurse --check-css --skip \"^(?!http://localhost)\"",
-    "start": "node scripts/preview.js"
+    "start": "node scripts/preview.js",
+    "check:live": "node scripts/check-live.js"
   },
   "devDependencies": {
     "@playwright/test": "^1",
