@@ -3,7 +3,6 @@
 
 const PAGES = [
   'about-the-mortgage-buyer.html',
-  'best-price-policy.html',
   'create-a-mortgage-note.html',
   'index.html',
   'mortgage-buyer-testimonials.html',
@@ -20,9 +19,9 @@ const PAGES = [
 ];
 
 const NAV_LINKS = [
-  'index.html',
+  '/',
   'mortgage-note-offer.html',
-  'best-price-policy.html',
+  'mortgage-sale-guarantee.html',
   'note-sale-options.html',
   'mortgage-note-sale-steps.html',
   'mortgage-note-market-value.html',
@@ -58,7 +57,53 @@ const OLD_LOCATIONS = /Clifton Park|Hillsdale|PO Box|Terrance/i;
 
 // Pages deliberately left out of the sitemap.
 const NOINDEX_PAGES = ['mortgage-note-offer-submission.html'];
-const CANONICAL_ELSEWHERE = { 'mortgage-sale-guarantee.html': 'best-price-policy.html' };
+const CANONICAL_ELSEWHERE = {};
+
+// Where each top menu heading links.
+const MENU_HEADINGS = [
+  'note-sale-options.html',
+  'mortgage-note-market-value.html',
+  'note-sale-benefits.html',
+  'owner-mortgage-financing.html',
+  'about-the-mortgage-buyer.html'
+];
+
+// Links every footer must carry.
+const FOOTER_LINKS = [
+  '/',
+  'mortgage-note-offer.html',
+  'mortgage-sale-guarantee.html',
+  'note-sale-options.html',
+  'mortgage-note-sale-steps.html',
+  'mortgage-note-market-value.html',
+  'receive-top-dollar.html',
+  'note-sale-benefits.html',
+  'protect-mortgage-investment.html',
+  'owner-mortgage-financing.html',
+  'create-a-mortgage-note.html',
+  'about-the-mortgage-buyer.html',
+  'mortgage-buyer-testimonials.html',
+];
+const VERSE = 'Your word is a lamp to my feet and a light to my path.';
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: 'The Mortgage Buyer',
+  url: 'https://themortgagebuyer.com/',
+  telephone: '+1-844-999-9878',
+  foundingDate: '1994',
+  founder: { '@type': 'Person', name: 'John A. Avenia' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1 Kain Terrace',
+    addressLocality: 'Ballston Lake',
+    addressRegion: 'NY',
+    postalCode: '12019',
+    addressCountry: 'US',
+  },
+  areaServed: 'US',
+};
 
 const FORM_ACTION = 'https://formspree.io/f/manpvgzp';
 
@@ -98,6 +143,7 @@ const FORM_FIELDS = [
 ];
 
 module.exports = {
+  MENU_HEADINGS, FOOTER_LINKS, VERSE, STRUCTURED_DATA,
   PAGES, NAV_LINKS, ADS_ID, ADS_PAGES, PHONE_LINK, PHONE_TEXT, EMAIL, ORIGIN, NOINDEX_PAGES,
   CANONICAL_ELSEWHERE, GOOGLE_VERIFICATION_FILE, ADDRESS, OLD_LOCATIONS, FORM_ACTION, FORM_FIELDS,
 };

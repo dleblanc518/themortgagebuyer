@@ -10,8 +10,8 @@ test.beforeEach(async ({ page }) => {
 
 test('explains the problem and gives ways to get in touch', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Page Not Found');
-  await expect(page.locator(`.content a[href="${data.PHONE_LINK}"]`)).toHaveText(data.PHONE_TEXT);
-  await expect(page.locator(`a[href="mailto:${data.EMAIL}"]`)).toBeVisible();
+  await expect(page.locator(`.content > p a[href="${data.PHONE_LINK}"]`)).toHaveText(data.PHONE_TEXT);
+  await expect(page.locator(`.content > p a[href="mailto:${data.EMAIL}"]`)).toBeVisible();
   await expect(page.locator('footer .business-address')).toHaveText(data.ADDRESS);
   await expect(page.locator('footer .copyright-year')).toHaveText(String(new Date().getFullYear()));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
@@ -26,12 +26,12 @@ test('has styles, scripts and the full menu at any folder depth', async ({ page,
   const links = await page
     .locator('nav .navbar-nav a:not(.dropdown-toggle)')
     .evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href')));
-  expect(links).toEqual(data.NAV_LINKS.map((href) => `/${href}`));
+  expect(links).toEqual(data.NAV_LINKS.map((href) => (href === '/' ? '/' : `/${href}`)));
   for (const href of links) expect((await request.get(href)).status()).toBe(200);
 });
 
 test('takes a visitor to the offer form', async ({ page }) => {
-  await page.locator('.content a[href="/mortgage-note-offer.html"]').click();
+  await page.locator('.content > p a[href="/mortgage-note-offer.html"]').click();
   await expect(page.locator('form#feedback')).toBeVisible();
 });
 
