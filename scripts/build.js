@@ -10,12 +10,14 @@ const ORIGIN = 'https://themortgagebuyer.com/';
 
 // Only these are published, along with every .html file in the root folder.
 const FOLDERS = ['css', 'fonts', 'img', 'js'];
-const FILES = ['CNAME', 'robots.txt'];
+// The Google Search Console verification file is published exactly as it is: it
+// is not a page, so it gets no sitemap entry. Removing it ends the verification.
+const FILES = ['CNAME', 'robots.txt', 'googlef2e36e3bf67bf222.html'];
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
 
-const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
+const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !FILES.includes(f)).sort();
 for (const file of [...pages, ...FILES]) fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
 // Stamp the current year into the published pages.
 const year = String(new Date().getFullYear());

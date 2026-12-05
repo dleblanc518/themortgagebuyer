@@ -50,6 +50,8 @@ const EMAIL = 'hcooper@fairpoint.net';
 
 const ORIGIN = 'https://themortgagebuyer.com/';
 
+const GOOGLE_VERIFICATION_FILE = 'googlef2e36e3bf67bf222.html';
+
 // Must match the Google Business listing exactly.
 const ADDRESS = '1 Kain Terrace, Ballston Lake, NY 12019';
 const OLD_LOCATIONS = /Clifton Park|Hillsdale|PO Box|Terrance/i;
@@ -97,5 +99,5 @@ const FORM_FIELDS = [
 
 module.exports = {
   PAGES, NAV_LINKS, ADS_ID, ADS_PAGES, PHONE_LINK, PHONE_TEXT, EMAIL, ORIGIN, NOINDEX_PAGES,
-  CANONICAL_ELSEWHERE, ADDRESS, OLD_LOCATIONS, FORM_ACTION, FORM_FIELDS,
+  CANONICAL_ELSEWHERE, GOOGLE_VERIFICATION_FILE, ADDRESS, OLD_LOCATIONS, FORM_ACTION, FORM_FIELDS,
 };
