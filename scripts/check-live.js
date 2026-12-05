@@ -45,6 +45,12 @@ async function get(address) {
     check(status === 200 && text.includes(`url=/${to}"`), `/${from}: does not forward to /${to} (status ${status})`);
   }
 
+  const verification = await get(data.GOOGLE_VERIFICATION_FILE);
+  check(
+    verification.status === 200 && verification.text.trim() === `google-site-verification: ${data.GOOGLE_VERIFICATION_FILE}`,
+    `Google verification file: status ${verification.status}`,
+  );
+
   const missing = await get('this-page-does-not-exist.html');
   check(missing.status === 404 && missing.text.includes('Page Not Found'), `page-not-found page: status ${missing.status}`);
 

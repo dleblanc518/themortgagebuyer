@@ -6,7 +6,7 @@ const data = require('./site-data');
 
 test('the set of live pages is unchanged', () => {
   const found = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
-  expect(found).toEqual([...data.PAGES, '404.html'].sort());
+  expect(found).toEqual([...data.PAGES, '404.html', data.GOOGLE_VERIFICATION_FILE].sort());
 });
 
 test('icon fonts load', async ({ page }) => {

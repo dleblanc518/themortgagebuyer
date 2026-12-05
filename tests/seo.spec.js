@@ -159,6 +159,13 @@ for (const gone of [
   });
 }
 
+test('the Google verification file is published unchanged and left out of the sitemap', async ({ request }) => {
+  const response = await request.get(`/${data.GOOGLE_VERIFICATION_FILE}`, { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  expect((await response.text()).trim()).toBe(`google-site-verification: ${data.GOOGLE_VERIFICATION_FILE}`);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain(data.GOOGLE_VERIFICATION_FILE);
+});
+
 test('the published folder keeps the custom domain file', () => {
   expect(fs.readFileSync(path.join(SITE, 'CNAME'), 'utf8').trim()).toBe('themortgagebuyer.com');
 });
