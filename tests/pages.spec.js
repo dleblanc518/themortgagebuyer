@@ -168,13 +168,18 @@ for (const file of data.PAGES) {
       expect(overflow).toBeLessThanOrEqual(0);
     });
 
-    test('has exactly one Google tag, right after <head>', async ({ page }) => {
-      const source = (await (await page.request.get(`/${file}`)).text()).replace(/<!--[\s\S]*?-->/g, '');
-      const tagUrl = `https://www.googletagmanager.com/gtm.js?id=${data.GOOGLE_TAG_ID}`;
+    test('has exactly one Google tag block, right after <head>', async ({ page }) => {
+      const raw = await (await page.request.get(`/${file}`)).text();
+      const tagUrl = `https://www.googletagmanager.com/gtag/js?id=${data.GOOGLE_TAG_ID}`;
+      expect(raw.split('<!-- Google tag (gtag.js) -->')).toHaveLength(2);
+      expect(raw).toMatch(/<head>\s*<!-- Google tag \(gtag\.js\) -->\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-7NEJ5CEYJB"><\/script>\s*<script>[^]*?gtag\('js', new Date\(\)\);[^]*?<\/script>/);
+      const source = raw.replace(/<!--[\s\S]*?-->/g, '');
       expect(source.split(tagUrl)).toHaveLength(2);
       expect(source.match(/googletagmanager\.com/g) || []).toHaveLength(1);
-      expect(source).not.toMatch(/gtag\/js|gtag\('config'|AW-1072501439|GTM-PMZ7BSX/);
-      expect(source).toMatch(/<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WVMLJ7MZ"><\/script>/);
+      expect(source.match(/gtag\('config'/g) || []).toHaveLength(1);
+      expect(source).toContain(`gtag('config', '${data.GOOGLE_TAG_ID}');`);
+      expect(source).not.toMatch(/G-X{6,}/);
+      expect(source).not.toMatch(/gtm\.js|AW-1072501439|GTM-PMZ7BSX|GTM-WVMLJ7MZ/);
       await expect(page.locator(`script[src="${tagUrl}"]`)).toHaveCount(1);
       expect(await page.evaluate(() => (window.dataLayer || []).filter((entry) => entry[0] === 'js').length)).toBe(1);
     });
