@@ -34,20 +34,17 @@ const NAV_LINKS = [
   'mortgage-buyer-testimonials.html',
 ];
 
-// Pages that carry the Google Ads tag.
-const ADS_ID = 'AW-1072501439';
-const ADS_PAGES = [
-  'create-a-mortgage-note.html',
-  'index.html',
-  'mortgage-note-offer.html',
-  'owner-mortgage-financing.html',
-];
+// The one Google tag every page carries, placed right after <head>.
+const GOOGLE_TAG_ID = 'GTM-WVMLJ7MZ';
 
 const PHONE_LINK = 'tel:+18449999878';
 const PHONE_TEXT = '844-999-9878';
 const EMAIL = 'hcooper@fairpoint.net';
 
 const ORIGIN = 'https://themortgagebuyer.com/';
+
+// Hand-written redirect stub, kept as a file in the project.
+const REDIRECT_STUB_PAGE = 'best-price-policy.html';
 
 const GOOGLE_VERIFICATION_FILE = 'googlef2e36e3bf67bf222.html';
 
@@ -144,6 +141,6 @@ const FORM_FIELDS = [
 
 module.exports = {
   MENU_HEADINGS, FOOTER_LINKS, VERSE, STRUCTURED_DATA,
-  PAGES, NAV_LINKS, ADS_ID, ADS_PAGES, PHONE_LINK, PHONE_TEXT, EMAIL, ORIGIN, NOINDEX_PAGES,
-  CANONICAL_ELSEWHERE, GOOGLE_VERIFICATION_FILE, ADDRESS, OLD_LOCATIONS, FORM_ACTION, FORM_FIELDS,
+  PAGES, NAV_LINKS, GOOGLE_TAG_ID, PHONE_LINK, PHONE_TEXT, EMAIL, ORIGIN, NOINDEX_PAGES,
+  CANONICAL_ELSEWHERE, REDIRECT_STUB_PAGE, GOOGLE_VERIFICATION_FILE, ADDRESS, OLD_LOCATIONS, FORM_ACTION, FORM_FIELDS,
 };

@@ -6,6 +6,15 @@ const { SITE } = require('./files');
 const data = require('./site-data');
 
 const ALL = [...data.PAGES, '404.html'];
+
+// Every published .html file that is a web page (the Google verification file is not).
+function publishedPages(dir = SITE) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return publishedPages(full);
+    return /\.html?$/.test(entry.name) && entry.name !== data.GOOGLE_VERIFICATION_FILE ? [full] : [];
+  });
+}
 const html = (file) => fs.readFileSync(path.join(SITE, file), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const first = (file, pattern) => (html(file).match(pattern) || [])[1] || '';
 const fromRoot = (href) => (href === '/' ? '/' : href.replace(/^\//, ''));
@@ -90,4 +99,52 @@ test('the home page describes the business to search engines', async ({ page }) 
 test('the removed duplicate page forwards to the guarantee page', async ({ page, baseURL }) => {
   await page.goto('/best-price-policy.html');
   await expect(page).toHaveURL(`${baseURL}/mortgage-sale-guarantee.html`);
+});
+
+test.describe('page basics', () => {
+  test.beforeEach(({ isMobile }, testInfo) => testInfo.skip(isMobile, 'Covered by the desktop run'));
+
+  test('every published page starts with the doctype and nothing before it', () => {
+    const pages = publishedPages();
+    expect(pages.length).toBeGreaterThan(80);
+    for (const file of pages) {
+      expect(fs.readFileSync(file, 'utf8').startsWith('<!DOCTYPE html>'), path.relative(SITE, file)).toBe(true);
+    }
+  });
+
+  test('no page carries the old, commented-out Google Tag Manager code', () => {
+    for (const file of publishedPages()) {
+      expect(fs.readFileSync(file, 'utf8'), path.relative(SITE, file)).not.toMatch(/GTM-PMZ7BSX|Google Tag Manager/);
+    }
+  });
+
+  test('every page has exactly one title and one description', () => {
+    for (const file of ALL) {
+      const source = html(file);
+      expect(source.match(/<title>/g) || [], file).toHaveLength(1);
+      expect(source.match(/<meta name="description"/g) || [], file).toHaveLength(1);
+    }
+  });
+
+  test('indexable pages have exactly one canonical tag; the others have none', () => {
+    for (const file of ALL) {
+      const expected = data.NOINDEX_PAGES.includes(file) || file === '404.html' ? 0 : 1;
+      expect((html(file).match(/rel="canonical"/g) || []).length, file).toBe(expected);
+    }
+  });
+
+  test('the old best price address is a hidden stub that points to the guarantee page', () => {
+    const stub = html(data.REDIRECT_STUB_PAGE);
+    expect(stub).toContain('<link rel="canonical" href="https://themortgagebuyer.com/mortgage-sale-guarantee.html">');
+    expect(stub).toContain('<meta http-equiv="refresh" content="0; url=/mortgage-sale-guarantee.html">');
+    expect(stub).toContain('<meta name="robots" content="noindex">');
+    expect(stub).toMatch(/<a href="\/mortgage-sale-guarantee\.html">[^<]+<\/a>/);
+  });
+
+  test('the market value page explains rates without dating itself', () => {
+    const text = html('mortgage-note-market-value.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(text).not.toMatch(/historical lows|never been higher|current level of interest rates/i);
+    expect(text).toContain('moves inversely to market interest rates');
+    expect(text).toMatch(/When rates rise, the value of fixed-rate notes falls, and when rates fall, their value rises/);
+  });
 });

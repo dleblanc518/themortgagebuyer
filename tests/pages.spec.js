@@ -6,7 +6,7 @@ const data = require('./site-data');
 
 test('the set of live pages is unchanged', () => {
   const found = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
-  expect(found).toEqual([...data.PAGES, '404.html', data.GOOGLE_VERIFICATION_FILE].sort());
+  expect(found).toEqual([...data.PAGES, '404.html', data.GOOGLE_VERIFICATION_FILE, data.REDIRECT_STUB_PAGE].sort());
 });
 
 test('icon fonts load', async ({ page }) => {
@@ -168,15 +168,15 @@ for (const file of data.PAGES) {
       expect(overflow).toBeLessThanOrEqual(0);
     });
 
-    test('has the Google Ads tag only where expected', async ({ page }) => {
-      const loader = page.locator(`script[src="https://www.googletagmanager.com/gtag/js?id=${data.ADS_ID}"]`);
-      const expected = data.ADS_PAGES.includes(file);
-      await expect(loader).toHaveCount(expected ? 1 : 0);
-      const configured = await page.evaluate(
-        (id) => (window.dataLayer || []).some((entry) => entry[0] === 'config' && entry[1] === id),
-        data.ADS_ID,
-      );
-      expect(configured).toBe(expected);
+    test('has exactly one Google tag, right after <head>', async ({ page }) => {
+      const source = (await (await page.request.get(`/${file}`)).text()).replace(/<!--[\s\S]*?-->/g, '');
+      const tagUrl = `https://www.googletagmanager.com/gtm.js?id=${data.GOOGLE_TAG_ID}`;
+      expect(source.split(tagUrl)).toHaveLength(2);
+      expect(source.match(/googletagmanager\.com/g) || []).toHaveLength(1);
+      expect(source).not.toMatch(/gtag\/js|gtag\('config'|AW-1072501439|GTM-PMZ7BSX/);
+      expect(source).toMatch(/<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WVMLJ7MZ"><\/script>/);
+      await expect(page.locator(`script[src="${tagUrl}"]`)).toHaveCount(1);
+      expect(await page.evaluate(() => (window.dataLayer || []).filter((entry) => entry[0] === 'js').length)).toBe(1);
     });
   });
 }

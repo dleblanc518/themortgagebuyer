@@ -12,7 +12,8 @@ const ORIGIN = 'https://themortgagebuyer.com/';
 const FOLDERS = ['css', 'fonts', 'img', 'js'];
 // The Google Search Console verification file is published exactly as it is: it
 // is not a page, so it gets no sitemap entry. Removing it ends the verification.
-const FILES = ['CNAME', 'robots.txt', 'googlef2e36e3bf67bf222.html'];
+// best-price-policy.html is a hand-written redirect stub; it is not a page.
+const FILES = ['CNAME', 'robots.txt', 'googlef2e36e3bf67bf222.html', 'best-price-policy.html'];
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);

@@ -51,6 +51,12 @@ async function get(address) {
     `Google verification file: status ${verification.status}`,
   );
 
+  const stub = await get(data.REDIRECT_STUB_PAGE);
+  check(
+    stub.status === 200 && stub.text.includes('url=/mortgage-sale-guarantee.html"') && /noindex/.test(stub.text),
+    `/${data.REDIRECT_STUB_PAGE}: redirect stub missing or wrong (status ${stub.status})`,
+  );
+
   const missing = await get('this-page-does-not-exist.html');
   check(missing.status === 404 && missing.text.includes('Page Not Found'), `page-not-found page: status ${missing.status}`);
 
