@@ -136,6 +136,19 @@ test('every old address that needs a redirect still has one', () => {
     'selling/selling.html': 'mortgage-note-sale-steps.html',
     'sell-michigan-land-contract-buyer.html': 'mortgage-note-offer.html',
     'tmb_index.html': '',
+    'index.php': '',
+    'about-the-mortgage-buyer.php': 'about-the-mortgage-buyer.html',
+    'create-a-mortgage-note.php': 'create-a-mortgage-note.html',
+    'mortgage-buyer-testimonials.php': 'mortgage-buyer-testimonials.html',
+    'mortgage-note-market-value.php': 'mortgage-note-market-value.html',
+    'mortgage-note-sale-steps.php': 'mortgage-note-sale-steps.html',
+    'mortgage-sale-guarantee.php': 'mortgage-sale-guarantee.html',
+    'note-sale-benefits.php': 'note-sale-benefits.html',
+    'note-sale-options.php': 'note-sale-options.html',
+    'owner-mortgage-financing.php': 'owner-mortgage-financing.html',
+    'protect-mortgage-investment.php': 'protect-mortgage-investment.html',
+    'receive-top-dollar.php': 'receive-top-dollar.html',
+    'best-price-policy.php': 'mortgage-sale-guarantee.html',
   });
 });
 
@@ -146,6 +159,28 @@ for (const [from, to] of Object.entries(redirects)) {
     await expect(page.locator('h1')).toBeVisible();
   });
 }
+
+// Every old .php address, one per page, is a hidden stub pointing at its .html page.
+for (const [from, to] of Object.entries(redirects).filter(([from]) => /^[a-z-]+\.php$/.test(from))) {
+  test(`/${from} is a hidden stub that points to /${to}`, async ({ request }) => {
+    const response = await request.get(`/${from}/`, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const stub = await response.text();
+    expect(stub.startsWith('<!DOCTYPE html>')).toBe(true);
+    expect(stub).toContain(`<link rel="canonical" href="${data.ORIGIN}${to}">`);
+    expect(stub).toContain(`<meta http-equiv="refresh" content="0; url=/${to}">`);
+    expect(stub).toContain('<meta name="robots" content="noindex">');
+    expect(stub).toContain(`<a href="/${to}">`);
+    expect((await (await request.get('/sitemap.xml')).text())).not.toContain(from);
+  });
+}
+
+test('every page has a matching .php stub', () => {
+  for (const page of [...data.PAGES.filter((p) => !data.NOINDEX_PAGES.includes(p)), data.REDIRECT_STUB_PAGE]) {
+    const php = page.replace(/\.html$/, '.php');
+    expect(redirects, php).toHaveProperty([php]);
+  }
+});
 
 for (const gone of [
   'mortgageL02.html',
