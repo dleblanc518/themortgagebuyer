@@ -35,7 +35,7 @@ const NAV_LINKS = [
 ];
 
 // The one Google tag every page carries, placed right after <head>.
-const GOOGLE_TAG_ID = 'GTM-WVMLJ7MZ';
+const GOOGLE_TAG_ID = 'G-7NEJ5CEYJB';
 
 const PHONE_LINK = 'tel:+18449999878';
 const PHONE_TEXT = '844-999-9878';
