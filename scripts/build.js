@@ -53,6 +53,7 @@ for (const [from, to] of Object.entries(redirects)) {
 <title>Page moved</title>
 <link rel="canonical" href="${url}">
 <meta http-equiv="refresh" content="0; url=/${to}">
+<meta name="robots" content="noindex">
 </head>
 <body>
 <p>This page has moved to <a href="/${to}">${url}</a>.</p>

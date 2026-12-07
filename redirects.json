@@ -81,5 +81,18 @@
   "selling/receiveoffer.html": "mortgage-note-offer.html",
   "selling/selling.html": "mortgage-note-sale-steps.html",
   "sell-michigan-land-contract-buyer.html": "mortgage-note-offer.html",
-  "tmb_index.html": ""
+  "tmb_index.html": "",
+  "index.php": "",
+  "about-the-mortgage-buyer.php": "about-the-mortgage-buyer.html",
+  "create-a-mortgage-note.php": "create-a-mortgage-note.html",
+  "mortgage-buyer-testimonials.php": "mortgage-buyer-testimonials.html",
+  "mortgage-note-market-value.php": "mortgage-note-market-value.html",
+  "mortgage-note-sale-steps.php": "mortgage-note-sale-steps.html",
+  "mortgage-sale-guarantee.php": "mortgage-sale-guarantee.html",
+  "note-sale-benefits.php": "note-sale-benefits.html",
+  "note-sale-options.php": "note-sale-options.html",
+  "owner-mortgage-financing.php": "owner-mortgage-financing.html",
+  "protect-mortgage-investment.php": "protect-mortgage-investment.html",
+  "receive-top-dollar.php": "receive-top-dollar.html",
+  "best-price-policy.php": "mortgage-sale-guarantee.html"
 }
