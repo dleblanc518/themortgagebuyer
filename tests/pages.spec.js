@@ -177,6 +177,8 @@ for (const file of data.PAGES) {
       expect(source.split(tagUrl)).toHaveLength(2);
       expect(source.match(/googletagmanager\.com/g) || []).toHaveLength(1);
       expect(source.match(/gtag\('config'/g) || []).toHaveLength(1);
+      expect(source).toContain(`gtag('config', '${data.GOOGLE_TAG_ID}');`);
+      expect(source).not.toMatch(/G-X{6,}/);
       expect(source).not.toMatch(/gtm\.js|AW-1072501439|GTM-PMZ7BSX|GTM-WVMLJ7MZ/);
       await expect(page.locator(`script[src="${tagUrl}"]`)).toHaveCount(1);
       expect(await page.evaluate(() => (window.dataLayer || []).filter((entry) => entry[0] === 'js').length)).toBe(1);
