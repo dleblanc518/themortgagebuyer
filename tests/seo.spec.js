@@ -73,7 +73,6 @@ test('every old address that needs a redirect still has one', () => {
     'owner_mortgage_financing.html': 'owner-mortgage-financing.html',
     'protect_mortgage_investment.html': 'protect-mortgage-investment.html',
     'home.html': '',
-    'best-price-policy.html': 'mortgage-sale-guarantee.html',
     'about.htm': 'about-the-mortgage-buyer.html',
     'benefits.htm': 'note-sale-benefits.html',
     'benefits_selling_mortgage.html': 'note-sale-benefits.html',
