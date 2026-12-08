@@ -31,10 +31,10 @@ test.describe('every page', () => {
     expect(new Set(titles).size).toBe(ALL.length);
   });
 
-  test('has its own description of 140 to 160 characters', () => {
+  test('has its own description of 150 to 160 characters', () => {
     const descriptions = ALL.map((file) => first(file, /<meta name="description" content="([^"]*)"/));
     for (const [i, description] of descriptions.entries()) {
-      expect(description.length, ALL[i]).toBeGreaterThanOrEqual(140);
+      expect(description.length, ALL[i]).toBeGreaterThanOrEqual(150);
       expect(description.length, ALL[i]).toBeLessThanOrEqual(160);
     }
     expect(new Set(descriptions).size).toBe(ALL.length);
