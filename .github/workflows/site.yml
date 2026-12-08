@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+        timeout-minutes: 8 # fail early if the browser download stalls
       - run: npm test # builds _site, runs the tests, checks links
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -51,3 +52,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Tell Bing which pages changed. A manual "Run workflow" sends them all.
+      # A failure here does not undo or fail the publish.
+      - uses: actions/checkout@v7
+        if: github.event_name != 'schedule'
+        with:
+          fetch-depth: 0
+      - run: node scripts/indexnow.js "$SINCE"
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          SINCE: ${{ github.event_name == 'push' && github.event.before || '--all' }}

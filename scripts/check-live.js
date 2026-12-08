@@ -57,6 +57,10 @@ async function get(address) {
     `/${data.REDIRECT_STUB_PAGE}: redirect stub missing or wrong (status ${stub.status})`,
   );
 
+  const { KEY } = require('./indexnow');
+  const key = await get(`${KEY}.txt`);
+  check(key.status === 200 && key.text.trim() === KEY, `IndexNow key file missing (status ${key.status})`);
+
   const missing = await get('this-page-does-not-exist.html');
   check(missing.status === 404 && missing.text.includes('Page Not Found'), `page-not-found page: status ${missing.status}`);
 
